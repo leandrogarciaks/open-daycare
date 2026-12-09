@@ -40,3 +40,24 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 # MCPs
 
 - Playwright Screenshots y cualquier cosa relacionada a Playwright tienen que estar en la carpeta de playwright-mcp.
+- Context7 Usaremos este MCP para traer la documentación actualizada del framework.
+
+# Repo notes (verified)
+
+- Stack: Next.js 16.5.1 App Router + React 19.3.1. `package.json` scripts are only `dev` (`next dev`), `build`, `start`, `lint` (`eslint`). **There is no test script, no typecheck script, and no test framework installed** — don't invent `npm test`. Verify with `npm run lint` and `npx tsc --noEmit` (tsconfig has `noEmit`).
+- App Router only, single app: entrypoints are `app/layout.tsx` and `app/page.tsx`; `app/globals.css` is the only stylesheet. `LayoutProps<"/">` in the layout is a generated global type from `.next/types` — do not "fix" it as undefined.
+- Tailwind CSS v4 is wired through the `@tailwindcss/turbopack` loader in `next.config.ts` (`turbopack.rules["*.css"]`). There is **no** `tailwind.config.*` or `postcss.config.*` — don't create one; add styles via `@theme` in `app/globals.css`.
+- `next.config.ts` enables `cacheComponents` + `partialPrefetching`. These change `<Link>` prefetch behavior and force URL-dependent data behind Suspense. Read `node_modules/next/dist/docs/app/guides/adopting-partial-prefetching.md` before touching links/data fetching.
+- `experimental.agentFeedback` and upgrade reminders cause `next dev` to rewrite the three managed blocks at the top of this file. Leave them intact; committing them with your work keeps the tree clean.
+- Skills: `spec` and `spec-impl` live in `.agents/skills/` (pinned via `skills-lock.json`, source Klerith/fernando-skills). Both are `disable-model-invocation: true` — only run when the user invokes `/spec` or `/spec-impl`. They write to `specs/NN-slug.md` (currently no `specs/` dir) and read/create `specs/.spec-config.yml` (`AutoCreateBranch` default true, `AutoCommitSteps` default false). `/spec-impl` requires the spec status to mean "Approved" and creates a `spec-NN-slug` branch.
+- `references/pantallas/*.dc.html` are the UI mockups and `references/screenshots/*.png` the visual references for the daycare app (feed, niños, avisos, cuentas, etc.). Use them as the design source of truth when building screens.
+- Playwright MCP is configured in `opencode.json`; all Playwright artifacts belong in `.playwright-mcp/` (gitignored).
+
+## Spec Driven Development - Skills
+
+- /spec Usaremos esta habilidad para crear las especificaciones.
+- /spec-impl Usaremos esta skill para hacer las implementaciones.
+
+## Reglas de código
+
+- Usar código limpio, nombre, varibales, funciones, etc. en inglés.
