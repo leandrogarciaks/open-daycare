@@ -1,5 +1,9 @@
 @import "tailwindcss";
 
+/* Spec files contain literal utility-like strings that are not real classes. */
+@source not "../specs";
+@source not "../references";
+
 @theme inline {
   --color-cream: #f6ecdf;
   --color-paper: #fffdf9;

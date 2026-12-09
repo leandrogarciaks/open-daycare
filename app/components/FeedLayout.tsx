@@ -18,8 +18,8 @@ export function FeedLayout({ children }: FeedLayoutProps) {
   return (
     <div className="flex min-h-screen bg-cream">
       {isSidebarOpen && <Sidebar />}
-      <main className="h-screen flex-1 min-w-0 overflow-y-auto">
-        <div className="sticky top-0 z-10 flex justify-end px-6 pt-4">
+      <main className="relative h-screen flex-1 min-w-0 overflow-y-auto">
+        <div className="absolute top-4 right-6 z-10">
           <MobileMenuButton open={isSidebarOpen} onToggle={toggleSidebar} />
         </div>
         {children}
