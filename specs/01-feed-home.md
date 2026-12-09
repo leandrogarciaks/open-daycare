@@ -1,6 +1,6 @@
 # SPEC 01 — Feed como pantalla home
 
-> **Status:** Aprobado
+> **Status:** Implementado
 > **Depends on:** Ninguna
 > **Date:** 2026-12-09
 > **Objective:** Implementar la plantilla `references/pantallas/feed.dc.html` como pantalla home en `/`, con estilo visual idéntico, componentes separados, Tailwind CSS v4, data ficticia y un menú lateral que se oculta solo con el icono hamburguesa.
@@ -96,24 +96,24 @@ Conventions:
 
 ## Acceptance criteria
 
-- [ ] `npm run dev` sirve `/` sin errores en consola.
-- [ ] `npm run lint` termina sin errores.
-- [ ] `npx tsc --noEmit` termina sin errores.
-- [ ] `/` muestra el sidebar con logo "OpenDayCare", botón "Nueva publicación", 4 items de navegación y el perfil "Caro Giménez".
-- [ ] `/` muestra el encabezado "Buenas, Caro" con el eyebrow y el subtítulo de la plantilla.
-- [ ] `/` muestra la caja "Compartí un momento…" y el separador "PUBLICADO HOY".
-- [ ] `/` muestra exactamente 3 tarjetas: logro de Mateo, actividad de Mateo con foto, y anuncio general.
-- [ ] Cada tarjeta muestra sus contadores de likes y comentarios (3/1, 5/2, 8/0).
-- [ ] Los badges tienen sus colores: LOGRO verde, ACTIVIDAD celeste, ANUNCIO azul.
-- [ ] Los fondos, bordes, radios, sombras y tipografías coinciden visualmente con `references/pantallas/feed.dc.html`.
-- [ ] El sidebar está abierto al cargar la página.
-- [ ] El botón hamburguesa oculta el sidebar lateralmente y el `<main>` ocupa el ancho completo.
-- [ ] El botón hamburguesa vuelve a mostrar el sidebar en su posición original con el contenido intacto.
-- [ ] El menú solo cambia de estado al presionar el icono hamburguesa; los enlaces no lo cierran.
-- [ ] Los enlaces y botones distintos de la hamburguesa no ejecutan ninguna acción ni navegan a otra ruta.
-- [ ] Todos los identificadores internos (tipos, interfaces, variables, funciones, props) están en inglés; el texto visible permanece en español.
-- [ ] `PostKind` usa los valores `"achievement" | "activity" | "announcement"` y el badge mostrado en pantalla dice "LOGRO", "ACTIVIDAD" o "ANUNCIO" según corresponda.
-- [ ] No existe código de autenticación, base de datos ni fetch en la implementación.
+- [x] `npm run dev` sirve `/` sin errores en consola.
+- [x] `npm run lint` termina sin errores.
+- [x] `npx tsc --noEmit` termina sin errores.
+- [x] `/` muestra el sidebar con logo "OpenDayCare", botón "Nueva publicación", 4 items de navegación y el perfil "Caro Giménez".
+- [x] `/` muestra el encabezado "Buenas, Caro" con el eyebrow y el subtítulo de la plantilla.
+- [x] `/` muestra la caja "Compartí un momento…" y el separador "PUBLICADO HOY".
+- [x] `/` muestra exactamente 3 tarjetas: logro de Mateo, actividad de Mateo con foto, y anuncio general.
+- [x] Cada tarjeta muestra sus contadores de likes y comentarios (3/1, 5/2, 8/0).
+- [x] Los badges tienen sus colores: LOGRO verde, ACTIVIDAD celeste, ANUNCIO azul.
+- [x] Los fondos, bordes, radios, sombras y tipografías coinciden visualmente con `references/pantallas/feed.dc.html`.
+- [x] El sidebar está abierto al cargar la página.
+- [x] El botón hamburguesa oculta el sidebar lateralmente y el `<main>` ocupa el ancho completo.
+- [x] El botón hamburguesa vuelve a mostrar el sidebar en su posición original con el contenido intacto.
+- [x] El menú solo cambia de estado al presionar el icono hamburguesa; los enlaces no lo cierran.
+- [x] Los enlaces y botones distintos de la hamburguesa no ejecutan ninguna acción ni navegan a otra ruta.
+- [x] Todos los identificadores internos (tipos, interfaces, variables, funciones, props) están en inglés; el texto visible permanece en español.
+- [x] `PostKind` usa los valores `"achievement" | "activity" | "announcement"` y el badge mostrado en pantalla dice "LOGRO", "ACTIVIDAD" o "ANUNCIO" según corresponda.
+- [x] No existe código de autenticación, base de datos ni fetch en la implementación.
 
 ## Decisions
 

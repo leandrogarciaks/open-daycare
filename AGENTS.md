@@ -58,6 +58,11 @@ Before the final response, run one reporting pass. If candidates remain, run `np
 - /spec Usaremos esta habilidad para crear las especificaciones.
 - /spec-impl Usaremos esta skill para hacer las implementaciones.
 
+## Spec Driven Development - Agentes
+
+- `@spec-verificador-aceptacion` — Subagente ubicado en `.opencode/agents/spec-verificador-aceptacion.md` (nombre interno: `verificador-aceptacion`, modelo con visión `opencode/nemotron-3.5-super-vl-free`). Revisa, corrige y marca los checks de "Acceptance criteria" de un spec. Usa Context7 (Next.js), Playwright MCP (pantallas) y visión para comparar screenshots contra los mockups.
+- Comando de verificación de spec: invocar al agente con `@spec-verificador-aceptacion` indicando la ruta del spec (p. ej. `specs/01-feed-home.md`). Actualiza los checkboxes a `[x]` (cumplido), `[ ]` (no cumplido) o `[~]` (parcial) y entrega un reporte con evidencias y correcciones. No inventa comandos de prueba: usa `npm run lint` y `npx tsc --noEmit`.
+
 ## Reglas de código
 
 - Usar código limpio, nombre, varibales, funciones, etc. en inglés.
